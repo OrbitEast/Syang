@@ -88,3 +88,97 @@
   .syang .sy-hero-caption strong{font-size:18px}
   .syang .sy-hero-index{display:none}
 }
+
+
+/* SYANG permanent monochrome design system */
+.syang{
+  --ink:#111;
+  --muted:#707070;
+  --line:#e5e5e5;
+  --navy:#111;
+  --gold:#111;
+  --paper:#fff;
+  --soft:#f5f5f5;
+  color:#111;
+  background:#fff;
+}
+.syang .sy-topline{background:#111;color:#d8d8d8}
+.syang .sy-topline b{color:#fff}
+.syang .sy-header,.syang .sy-nav,.syang .sy-service-row{border-color:#e5e5e5}
+.syang .sy-logo{color:#111}
+.syang .sy-search{background:#f7f7f7;border-color:#dedede}
+.syang .sy-search button,.syang .sy-primary{background:#111;color:#fff}
+.syang .sy-nav button.active,.syang .sy-nav button:hover,.syang .sy-nav a:hover{color:#111;border-bottom-color:#111}
+.syang .sy-eyebrow,.syang .sy-overline,.syang .sy-hero h1 em,
+.syang .sy-deal-band h2 em,.syang .sy-brand-copy h2 em{color:#fff}
+.syang .sy-eyebrow span,.syang .sy-hero-index span{background:#fff}
+.syang .sy-service-row>div>b,.syang .sy-category-name svg{color:#111}
+.syang .sy-hero-image{filter:grayscale(1)}
+.syang .sy-hero-copy{color:#fff}
+.syang .sy-hero-copy .sy-eyebrow{color:#fff}
+.syang .sy-hero h1 em{color:#fff}
+.syang .sy-primary{border:1px solid #111;border-radius:0}
+.syang .sy-category-card{border-color:#e5e5e5}
+.syang .sy-category-card img,.syang .sy-deal-images img,
+.syang .sy-product-photo>img{filter:grayscale(1)}
+.syang .sy-category-card:hover img,.syang .sy-product-card:hover .sy-product-photo>img{filter:grayscale(1);transform:scale(1.045)}
+.syang .sy-category-number,.syang .sy-tag{color:#111;background:#fff}
+.syang .sy-deal-band{background:#111;color:#fff}
+.syang .sy-deal-band .sy-overline,.syang .sy-deal-band h2 em{color:#fff}
+.syang .sy-deal-band p{color:#d0d0d0}
+.syang .sy-light-button{border-color:#fff;color:#fff}
+.syang .sy-filter-tabs button.selected{background:#111;border-color:#111;color:#fff}
+.syang .sy-product-card{border-color:#e7e7e7}
+.syang .sy-product-card:hover{box-shadow:0 12px 32px #00000012}
+.syang .sy-rating{color:#111}
+.syang .sy-save.saved{color:#111}
+.syang .sy-add span{color:#111}
+.syang .sy-brand-panel{background:#f3f3f3}
+.syang .sy-brand-wall span{border-color:#e5e5e5;color:#111}
+.syang .sy-newsletter{background:#f5f5f5}
+.syang .sy-newsletter form{border-color:#111}
+.syang .sy-newsletter form button{color:#111}
+.syang .sy-footer{background:#111;color:#fff}
+.syang .sy-footer-brand .sy-logo{color:#fff}
+.syang .sy-footer-main strong{color:#fff}
+.syang .sy-footer-main a:not(.sy-logo){color:#d6d6d6}
+.syang .sy-footer-bottom{border-color:#444;color:#bdbdbd}
+.syang button:focus-visible,.syang a:focus-visible,.syang input:focus-visible{outline-color:#111}
+
+/* Subtle, consistent motion */
+@keyframes syFadeUp{
+  from{opacity:0;transform:translate3d(0,22px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes syHeroImageIn{
+  from{opacity:.55;transform:scale(1.045)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes syHeroCopyIn{
+  from{opacity:0;transform:translate3d(0,26px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.syang .sy-hero-image{animation:syHeroImageIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+.syang .sy-hero-copy{animation:syHeroCopyIn .8s .12s cubic-bezier(.2,.7,.2,1) both}
+.syang .sy-hero-caption{animation:syFadeUp .7s .55s both}
+.syang .sy-service-row{animation:syFadeUp .65s .25s both}
+.syang .sy-category-card,.syang .sy-product-card,.syang .sy-brand-wall span{
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .25s ease;
+}
+.syang .sy-category-card:hover,.syang .sy-product-card:hover{transform:translateY(-5px)}
+.syang .sy-category-card:hover{border-color:#111}
+.syang .sy-primary,.syang .sy-light-button,.syang .sy-filter-tabs button,.syang .sy-actions button{
+  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
+}
+.syang .sy-primary:hover{background:#333;transform:translateY(-2px)}
+.syang .sy-light-button:hover{background:#fff;color:#111}
+.syang .sy-filter-tabs button:hover{border-color:#111}
+.syang .sy-save:hover{transform:scale(1.08)}
+.syang .sy-add{transition:opacity .25s ease,transform .25s ease,background .25s ease}
+.syang .sy-add:hover{background:#111;color:#fff}
+.syang .sy-brand-wall span:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0000000d}
+.syang img{transition:filter .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){
+  .syang .sy-hero-image,.syang .sy-hero-copy,.syang .sy-hero-caption,.syang .sy-service-row{animation:none!important}
+  .syang *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
