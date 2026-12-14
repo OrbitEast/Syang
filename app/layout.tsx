@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SYANG — A more considered way to shop",
+  title: "SYANG — Discover more. Shop better.",
   description:
-    "Discover considered essentials from trusted brands and approved sellers. A curated marketplace by SYANG.",
+    "Explore mobiles, wearables, fashion, accessories, audio and home essentials on SYANG, a curated marketplace by OrbitEast.",
 };
 
 export default function RootLayout({
