@@ -1167,3 +1167,183 @@
   .syang.sy-app .sy-app-collection-nav .sy-collection-mark{width:19px;height:19px;gap:1px}
   .syang.sy-app .sy-app-collection-nav .sy-collection-mark i{width:2.5px;height:2.5px}
 }
+
+
+/* SYANG leather house — espresso leather, saddle stitching and warm brass */
+.syang.sy-app{
+  --sy-leather:#4b2d20;
+  --sy-leather-deep:#281811;
+  --sy-leather-mid:#68432f;
+  --sy-brass:#c4a06b;
+  --sy-cream:#f4eee4;
+  --sy-paper:#fbf8f2;
+  --sy-line:#e5d9c9;
+  background:var(--sy-cream);
+  color:#2b211b;
+}
+.syang.sy-app .sy-app-strip,
+.syang.sy-app .sy-app-header,
+.syang.sy-app .sy-app-collection-nav,
+.syang.sy-app .sy-app-bottom-nav,
+.syang.sy-app .sy-app-footer{
+  background-color:var(--sy-leather-deep);
+  background-image:
+    radial-gradient(ellipse at 18% 22%,rgba(255,220,174,.10),transparent 38%),
+    radial-gradient(ellipse at 82% 76%,rgba(0,0,0,.22),transparent 42%),
+    repeating-linear-gradient(94deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(4deg,rgba(0,0,0,.045) 0 1px,transparent 1px 5px),
+    linear-gradient(135deg,#684630 0%,#422719 42%,#593725 68%,#2c1a12 100%);
+}
+.syang.sy-app .sy-app-strip{
+  color:#e9d9c4;
+  border-bottom:1px solid rgba(226,190,140,.28);
+}
+.syang.sy-app .sy-app-strip>span:first-child{color:#f4e8d7}
+.syang.sy-app .sy-app-collection-nav{
+  border-bottom:1px solid rgba(218,181,131,.25);
+  gap:clamp(24px,6vw,86px);
+}
+.syang.sy-app .sy-app-collection-nav>a{color:#f2e6d6}
+.syang.sy-app .sy-app-collection-nav>a:hover{opacity:1;color:#fff}
+.syang.sy-app .sy-app-collection-nav>a>b{letter-spacing:.13em}
+.syang.sy-app .sy-app-collection-nav .sy-collection-mark{border-color:#c5a477}
+.syang.sy-app .sy-app-collection-nav .sy-collection-mark i{background:#ead7bb}
+.syang.sy-app .sy-app-collection-nav>a:nth-child(2) .sy-collection-mark i:nth-child(even){opacity:.35}
+.syang.sy-app .sy-app-collection-nav .sy-collection-auction{background:#c4a06b;border-color:#c4a06b}
+.syang.sy-app .sy-app-collection-nav .sy-collection-auction i{background:#342015}
+.syang.sy-app .sy-app-header{
+  border-bottom:1px solid rgba(218,181,131,.25);
+  box-shadow:0 5px 22px rgba(35,19,10,.18);
+}
+.syang.sy-app .sy-app-logo{
+  position:relative;
+  padding:10px 17px 11px;
+  color:#f5e9d7;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:.055em;
+  border:1px solid rgba(222,190,148,.55);
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at 25% 20%,rgba(255,228,190,.17),transparent 48%),
+    repeating-linear-gradient(96deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+    linear-gradient(135deg,#765039,#4a2b1c 55%,#2f1c13);
+  box-shadow:inset 0 1px 3px rgba(255,235,205,.2),inset 0 -5px 10px rgba(0,0,0,.25),0 3px 10px rgba(0,0,0,.2);
+  text-shadow:0 1px 2px #1b100b;
+}
+.syang.sy-app .sy-app-logo:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px dashed rgba(231,202,163,.34);
+  pointer-events:none;
+}
+.syang.sy-app .sy-app-logo>span{font-weight:400}
+.syang.sy-app .sy-app-logo sup{color:#d7b98d}
+.syang.sy-app .sy-app-search{
+  background:#f8f2e9;
+  border:1px solid #bda98e;
+  border-radius:3px;
+}
+.syang.sy-app .sy-app-search>svg{color:#76543a}
+.syang.sy-app .sy-app-search input{color:#2c2119}
+.syang.sy-app .sy-app-search input::placeholder{color:#8b7b6b}
+.syang.sy-app .sy-app-search button{
+  background:#69452e;
+  color:#fff4e5;
+  border-left:1px solid #9a7650;
+}
+.syang.sy-app .sy-app-actions>a{color:#f1e4d2}
+.syang.sy-app .sy-app-actions>a:hover{color:#d9b77f}
+.syang.sy-app .sy-app-actions i{background:#c6a16d;color:#2b1b12}
+.syang.sy-app .sy-app-mobile{color:#f1e4d2}
+.syang.sy-app .sy-app-delivery{
+  color:#67513e;
+  background:#eee4d5;
+  border-color:#e1d2bd;
+}
+.syang.sy-app .sy-app-delivery input{color:#342419}
+.syang.sy-app .sy-app-delivery button{background:#69452e;color:#fff}
+.syang.sy-app .sy-app-departments{background:#f8f3eb;border-color:#e5d9c9}
+.syang.sy-app .sy-app-departments a{color:#584331}
+.syang.sy-app .sy-app-departments a:hover{color:#9b6d3e}
+.syang.sy-app .sy-app-departments a:not(.sy-app-all):after{background:#b78d58}
+.syang.sy-app main{background:var(--sy-cream)}
+.syang.sy-app .sy-app-hero{border:1px solid #6a4933;box-shadow:0 12px 30px rgba(50,30,18,.12)}
+.syang.sy-app .sy-app-hero-photo{filter:none}
+.syang.sy-app .sy-app-hero-copy>span{color:#e3c79f}
+.syang.sy-app .sy-app-hero-copy>span:before{background:#c7a16e}
+.syang.sy-app .sy-app-hero-copy>a{background:#c6a16d;color:#2b1c13;border-color:#c6a16d}
+.syang.sy-app .sy-app-hero-copy>a:hover{background:#f0dfc5;color:#2b1c13}
+.syang.sy-app .sy-app-slide{color:#553722;border-color:#ddc8aa}
+.syang.sy-app .sy-app-quickcats,
+.syang.sy-app .sy-app-section,
+.syang.sy-app .sy-app-brand-block{background:#fbf8f2}
+.syang.sy-app .sy-app-quickcats{border-top:1px solid #e8dccb;border-bottom:1px solid #e8dccb}
+.syang.sy-app .sy-app-quick-head b,
+.syang.sy-app .sy-app-section-head h2{color:#35251a}
+.syang.sy-app .sy-app-quick-head a,
+.syang.sy-app .sy-app-section-head>a,
+.syang.sy-app .sy-app-controls>a{color:#765336}
+.syang.sy-app .sy-app-quick-grid>a{border-color:#e6d9c8}
+.syang.sy-app .sy-app-product{border-color:#e6d9c8;background:#fffdfa}
+.syang.sy-app .sy-app-product:hover{border-color:#c5a477;box-shadow:0 12px 28px rgba(63,39,22,.10)}
+.syang.sy-app .sy-app-product-copy>small{color:#866b51}
+.syang.sy-app .sy-app-price b{color:#302116}
+.syang.sy-app .sy-app-add{background:#69452e;border-color:#69452e;color:#fff5e8}
+.syang.sy-app .sy-app-add:hover{background:#c6a16d;border-color:#c6a16d;color:#2b1c13}
+.syang.sy-app .sy-app-heart{background:#fffaf2;border-color:#e5d6c3}
+.syang.sy-app .sy-app-brand-block{border-color:#e6d9c8}
+.syang.sy-app .sy-app-brand-grid button{background:#f8f2e9;border-color:#e4d5c1;color:#4b3524}
+.syang.sy-app .sy-app-brand-grid button:hover{background:#69452e;color:#fff}
+.syang.sy-app .sy-app-fashion{background:#eee2d1;border-color:#ddcbb3}
+.syang.sy-app .sy-app-fashion>div:first-child h2{color:#3b281b}
+.syang.sy-app .sy-app-fashion>div:first-child>small{color:#916a42}
+.syang.sy-app .sy-app-fashion>div:first-child>a{background:#69452e;color:#fff}
+.syang.sy-app .sy-app-fashion-links a{color:#6d5743}
+.syang.sy-app .sy-app-trust{background:#fbf8f2;border-color:#e5d9c9}
+.syang.sy-app .sy-app-trust b{color:#4a3322}
+.syang.sy-app .sy-app-trust span{color:#887662}
+.syang.sy-app .sy-app-footer{color:#f3e5d2}
+.syang.sy-app .sy-app-footer-top>div>b{color:#d4b68a}
+.syang.sy-app .sy-app-footer-top>div>a:not(.sy-app-logo){color:#e5d5c2}
+.syang.sy-app .sy-app-footer-bottom{border-color:rgba(230,198,157,.25);color:#cbb79f}
+.syang.sy-app .sy-app-bottom-nav{border-color:rgba(218,181,131,.3);box-shadow:0 -5px 20px rgba(34,18,9,.2)}
+.syang.sy-app .sy-app-bottom-nav>a{color:#d7c2a8}
+.syang.sy-app .sy-app-bottom-nav>a.active{color:#f5e8d6}
+.syang.sy-app .sy-app-bottom-nav>a.active:before{background:#c6a16d}
+.syang.sy-app :focus-visible{outline-color:#c6a16d}
+@media(max-width:700px){
+  .syang.sy-app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .syang.sy-app .sy-app-header{
+    display:grid;
+    grid-template-columns:38px minmax(0,1fr) auto;
+    grid-template-areas:"menu logo actions" "search search search";
+    align-items:center;
+    gap:10px;
+    min-height:0;
+    padding:12px 13px 13px;
+    background-color:#3c2418;
+  }
+  .syang.sy-app .sy-app-mobile{grid-area:menu;display:grid;place-items:center;width:38px;height:40px}
+  .syang.sy-app .sy-app-logo{grid-area:logo;justify-self:start;font-size:23px;padding:8px 12px 9px}
+  .syang.sy-app .sy-app-search{grid-area:search;width:100%;max-width:none;height:44px;margin:0;border-radius:3px}
+  .syang.sy-app .sy-app-search button{display:none}
+  .syang.sy-app .sy-app-search input{font-size:13px}
+  .syang.sy-app .sy-app-actions{grid-area:actions;margin:0;gap:0}
+  .syang.sy-app .sy-app-actions>a{display:none!important}
+  .syang.sy-app .sy-app-actions>a:nth-child(3){display:flex!important;align-items:center;justify-content:center;width:42px;height:42px;color:#f7ead8}
+  .syang.sy-app .sy-app-actions>a:nth-child(3) svg{width:22px;height:22px}
+  .syang.sy-app .sy-app-actions>a:nth-child(3) i{top:0;right:0;background:#c6a16d;color:#2b1b12}
+  .syang.sy-app .sy-app-delivery{height:40px;padding:0 13px;background:#eee3d4}
+  .syang.sy-app .sy-app-collection-nav{min-height:48px;padding:4px 8px;gap:clamp(18px,7vw,34px)}
+  .syang.sy-app .sy-app-collection-nav>a{min-height:38px}
+  .syang.sy-app .sy-app-collection-nav>a>b{font-size:9px}
+  .syang.sy-app .sy-app-hero{margin:10px 10px 0;height:420px}
+  .syang.sy-app .sy-app-hero-copy h1{font-size:clamp(40px,10.5vw,56px)}
+  .syang.sy-app .sy-app-quickcats,
+  .syang.sy-app .sy-app-section{background:#fbf8f2}
+  .syang.sy-app .sy-app-bottom-nav{background-color:#2d1b12}
+  .syang.sy-app .sy-app-bottom-nav>a{min-height:49px}
+}
