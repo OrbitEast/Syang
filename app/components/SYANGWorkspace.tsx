@@ -2,7 +2,8 @@
 import React,{useEffect,useMemo,useState} from "react";
 import "./SYANGWorkspace.css";
 
-type Item={id:number;brand:string;name:string;price:number;image:string;category:string};\ntype CartRow={id:number;qty:number;product?:Item};
+type Item={id:number;brand:string;name:string;price:number;image:string;category:string};
+type CartRow={id:number;qty:number;product?:Item};
 const catalog:Item[]=[
 {id:1,brand:"APPLE",name:"iPhone 16 · 128 GB",price:69900,image:"photo-1592750475338-74b7b21085ab",category:"Mobiles"},
 {id:2,brand:"SAMSUNG",name:"Galaxy S25 5G",price:74999,image:"photo-1610945265064-0e34e5519bbf",category:"Mobiles"},
@@ -17,7 +18,8 @@ const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 const read=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
 export default function SYANGWorkspace({mode}:{mode:"cart"|"wishlist"|"account"|"seller"|"admin"|"orders"|"checkout"|"search"}) {
  const [cart,setCart]=useState<CartRow[]>([]);
- const [wish,setWish]=useState<number[]>([]);\n const [savedProducts,setSavedProducts]=useState<Item[]>([]);
+ const [wish,setWish]=useState<number[]>([]);
+ const [savedProducts,setSavedProducts]=useState<Item[]>([]);
  const [notice,setNotice]=useState("");
  const [query,setQuery]=useState("");
  const [sellerName,setSellerName]=useState("");
