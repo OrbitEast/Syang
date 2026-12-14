@@ -32,3 +32,26 @@
 .oe-street-cart-info small{color:#806e70}
 .oe-street-cart-info>div button{border-color:#c89d7c;color:#4a1525}
 .oe-street button:focus-visible,.oe-street a:focus-visible{outline-color:#c89d7c}
+
+
+
+/* Streetwear refinement — quiet luxury editorial */
+.oe-street{background:#fbf8f3;color:#302329}
+.oe-street-top{background:#4a1525;color:#fbf8f3;border:0;box-shadow:none}
+.oe-street-wordmark{font-weight:600;letter-spacing:.12em}
+.oe-street-edition{color:#e8d9d1}
+.oe-street-meta{color:#81777a;letter-spacing:1.2px}
+.oe-street-ghost{display:none}
+.oe-street-stage{background:#f3eee8}
+.oe-street-arrow{background:#fbf8f3;border:1px solid #e3d8d0;color:#4a1525;box-shadow:none}
+.oe-street-product-copy h1{font-weight:500;letter-spacing:-.045em;color:#4a1525}
+.oe-street-product-copy p{color:#81777a}
+.oe-street-style-switch button,.oe-street-sizes button{background:transparent;border:1px solid #e2d8d1;color:#4a1525;border-radius:2px}
+.oe-street-style-switch button.active,.oe-street-sizes button.selected{background:#4a1525;border-color:#4a1525;color:#fbf8f3}
+.oe-street-add,.oe-street-checkout{background:#4a1525;border:0;border-radius:2px;color:#fbf8f3;letter-spacing:.8px}
+.oe-street-add:hover,.oe-street-checkout:hover{background:#35101d}
+.oe-street-footer{background:#556046;color:#f7f4ef;border:0}
+.oe-street-cart{background:#fbf8f3;box-shadow:-10px 0 35px rgba(48,35,41,.12)}
+.oe-street-cart-head,.oe-street-cart-total{border-color:#e9e1dc}
+.oe-street-cart-info>div button{border-radius:2px;border-color:#d8c8bd}
+@media(max-width:760px){.oe-street-stage{background:#f3eee8}.oe-street-main{padding-top:12px}}
