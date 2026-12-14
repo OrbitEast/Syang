@@ -1,2 +1,2 @@
-import SYANGPages from "../components/SYANGPages";
-export default function AccountPage(){return <SYANGPages kind="account"/>;}
+import SYANGWorkspace from "../components/SYANGWorkspace";
+export default function AccountPage(){return <SYANGWorkspace mode="account"/>;}
