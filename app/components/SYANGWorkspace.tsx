@@ -17,7 +17,7 @@ const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 const read=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
 export default function SYANGWorkspace({mode}:{mode:"cart"|"wishlist"|"account"|"seller"|"admin"|"orders"|"checkout"|"search"}) {
  const [cart,setCart]=useState<CartRow[]>([]);
- const [wish,setWish]=useState<number[]>([]);
+ const [wish,setWish]=useState<number[]>([]);\n const [savedProducts,setSavedProducts]=useState<Item[]>([]);
  const [notice,setNotice]=useState("");
  const [query,setQuery]=useState("");
  const [sellerName,setSellerName]=useState("");
@@ -26,12 +26,12 @@ export default function SYANGWorkspace({mode}:{mode:"cart"|"wishlist"|"account"|
  const [submitted,setSubmitted]=useState(false);
  const [applications,setApplications]=useState<{name:string;business:string;email:string;status:string}[]>([]);
  const [tab,setTab]=useState("Overview");
- useEffect(()=>{setCart(read("syang-cart"));setWish(read("syang-wishlist"));setApplications(read("syang-applications"));},[]);
+ useEffect(()=>{setCart(read("syang-cart"));setWish(read("syang-wishlist"));setSavedProducts(read("syang-wishlist-products"));setApplications(read("syang-applications"));},[]);
  const persistCart=(v:CartRow[])=>{setCart(v);localStorage.setItem("syang-cart",JSON.stringify(v));};
  const persistWish=(v:number[])=>{setWish(v);localStorage.setItem("syang-wishlist",JSON.stringify(v));};
  const add=(id:number)=>{const next=[...cart];const found=next.find(x=>x.id===id);if(found)found.qty++;else next.push({id,qty:1});persistCart(next);setNotice("Added to your cart");};
  const remove=(id:number)=>persistCart(cart.filter(x=>x.id!==id));
- const products=mode==="wishlist"?catalog.filter(p=>wish.includes(p.id)):mode==="search"?catalog.filter(p=>(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query.toLowerCase())):[];
+ const products=mode==="wishlist"?(savedProducts.length?savedProducts:catalog.filter(p=>wish.includes(p.id))):mode==="search"?catalog.filter(p=>(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query.toLowerCase())):[];
  const subtotal=cart.reduce((sum,row)=>sum+(catalog.find(p=>p.id===row.id)?.price||row.product?.price||0)*row.qty,0);
  const title:Record<string,string>={cart:"Your shopping bag",wishlist:"Your wishlist",account:"Your SYANG account",seller:"Seller centre",admin:"SYANG control centre",orders:"Your orders",checkout:"Checkout",search:"Search SYANG"};
  const Header=()=> <header className="sw-head"><a href="/" className="sw-logo">S<span>$</span>ANG</a><nav><a href="/categories">Shop</a><a href="/brands">Brands</a><a href="/orders">Orders</a><a href="/seller">Sell on SYANG</a></nav><a className="sw-cart-link" href="/cart">Bag ({cart.reduce((n,x)=>n+x.qty,0)})</a></header>;
