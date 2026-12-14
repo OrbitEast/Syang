@@ -182,3 +182,23 @@
   .syang .sy-hero-image,.syang .sy-hero-copy,.syang .sy-hero-caption,.syang .sy-service-row{animation:none!important}
   .syang *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Monochrome contrast refinements */
+.syang .sy-overline{color:#111}
+.syang .sy-brand-copy h2 em{color:#111}
+.syang .sy-deal-band .sy-overline{color:#fff}
+.syang .sy-hero-image{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.66) 38%,rgba(0,0,0,.12) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.22),transparent 45%),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90') center 52%/cover;
+}
+@media(max-width:650px){
+  .syang .sy-hero-image{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.28)),
+      linear-gradient(0deg,rgba(0,0,0,.28),transparent 60%),
+      url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88') center/cover;
+  }
+}
