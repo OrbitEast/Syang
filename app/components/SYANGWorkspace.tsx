@@ -2,7 +2,7 @@
 import React,{useEffect,useMemo,useState} from "react";
 import "./SYANGWorkspace.css";
 
-type Item={id:number;brand:string;name:string;price:number;image:string;category:string};
+type Item={id:number;brand:string;name:string;price:number;image:string;category:string};\ntype CartRow={id:number;qty:number;product?:Item};
 const catalog:Item[]=[
 {id:1,brand:"APPLE",name:"iPhone 16 · 128 GB",price:69900,image:"photo-1592750475338-74b7b21085ab",category:"Mobiles"},
 {id:2,brand:"SAMSUNG",name:"Galaxy S25 5G",price:74999,image:"photo-1610945265064-0e34e5519bbf",category:"Mobiles"},
@@ -16,7 +16,7 @@ const catalog:Item[]=[
 const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 const read=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
 export default function SYANGWorkspace({mode}:{mode:"cart"|"wishlist"|"account"|"seller"|"admin"|"orders"|"checkout"|"search"}) {
- const [cart,setCart]=useState<{id:number;qty:number}[]>([]);
+ const [cart,setCart]=useState<CartRow[]>([]);
  const [wish,setWish]=useState<number[]>([]);
  const [notice,setNotice]=useState("");
  const [query,setQuery]=useState("");
@@ -27,19 +27,19 @@ export default function SYANGWorkspace({mode}:{mode:"cart"|"wishlist"|"account"|
  const [applications,setApplications]=useState<{name:string;business:string;email:string;status:string}[]>([]);
  const [tab,setTab]=useState("Overview");
  useEffect(()=>{setCart(read("syang-cart"));setWish(read("syang-wishlist"));setApplications(read("syang-applications"));},[]);
- const persistCart=(v:{id:number;qty:number}[])=>{setCart(v);localStorage.setItem("syang-cart",JSON.stringify(v));};
+ const persistCart=(v:CartRow[])=>{setCart(v);localStorage.setItem("syang-cart",JSON.stringify(v));};
  const persistWish=(v:number[])=>{setWish(v);localStorage.setItem("syang-wishlist",JSON.stringify(v));};
  const add=(id:number)=>{const next=[...cart];const found=next.find(x=>x.id===id);if(found)found.qty++;else next.push({id,qty:1});persistCart(next);setNotice("Added to your cart");};
  const remove=(id:number)=>persistCart(cart.filter(x=>x.id!==id));
  const products=mode==="wishlist"?catalog.filter(p=>wish.includes(p.id)):mode==="search"?catalog.filter(p=>(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query.toLowerCase())):[];
- const subtotal=cart.reduce((sum,row)=>sum+(catalog.find(p=>p.id===row.id)?.price||0)*row.qty,0);
+ const subtotal=cart.reduce((sum,row)=>sum+(catalog.find(p=>p.id===row.id)?.price||row.product?.price||0)*row.qty,0);
  const title:Record<string,string>={cart:"Your shopping bag",wishlist:"Your wishlist",account:"Your SYANG account",seller:"Seller centre",admin:"SYANG control centre",orders:"Your orders",checkout:"Checkout",search:"Search SYANG"};
  const Header=()=> <header className="sw-head"><a href="/" className="sw-logo">S<span>$</span>ANG</a><nav><a href="/categories">Shop</a><a href="/brands">Brands</a><a href="/orders">Orders</a><a href="/seller">Sell on SYANG</a></nav><a className="sw-cart-link" href="/cart">Bag ({cart.reduce((n,x)=>n+x.qty,0)})</a></header>;
  const Bottom=()=> <nav className="sw-bottom"><a href="/">⌂<small>Home</small></a><a href="/account">♙<small>You</small></a><a href="/wishlist">♡<small>Saved</small></a><a href="/cart">🛒<small>Cart</small></a><a href="/categories">☰<small>Browse</small></a></nav>;
  const Empty=({text}:{text:string})=><div className="sw-empty"><div>◇</div><h2>{text}</h2><p>Discover products from familiar brands across the SYANG marketplace.</p><a href="/categories" className="sw-primary">Explore marketplace</a></div>;
  const ProductCard=({p}:{p:Item})=><article className="sw-product"><a href={"/product/"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><img src={"https://images.unsplash.com/"+p.image+"?auto=format&fit=crop&w=700&q=85"} alt={p.name}/></a><div><small>{p.brand}</small><b>{p.name}</b><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)}>Add to bag</button></div></article>;
  let body:React.ReactNode;
- if(mode==="cart") body=<>{cart.length?<div className="sw-columns"><section className="sw-panel"><h2>Items ({cart.reduce((n,x)=>n+x.qty,0)})</h2>{cart.map(row=>{const p=catalog.find(x=>x.id===row.id)!;return <div className="sw-line" key={row.id}><img src={"https://images.unsplash.com/"+p.image+"?auto=format&fit=crop&w=240&q=80"}/><div><small>{p.brand}</small><b>{p.name}</b><strong>{money(p.price)}</strong><span>Quantity: {row.qty}</span><button onClick={()=>remove(row.id)}>Remove</button></div></div>})}</section><aside className="sw-panel sw-summary"><h2>Order summary</h2><p>Subtotal <b>{money(subtotal)}</b></p><p>Delivery <b>Calculated later</b></p><hr/><p className="sw-total">Total <b>{money(subtotal)}</b></p><a className="sw-primary" href="/checkout">Continue to checkout</a><small>Demo mode: no payment will be collected.</small></aside></div>:<Empty text="Your bag is waiting for something good."/>}</>;
+ if(mode==="cart") body=<>{cart.length?<div className="sw-columns"><section className="sw-panel"><h2>Items ({cart.reduce((n,x)=>n+x.qty,0)})</h2>{cart.map(row=>{const p=catalog.find(x=>x.id===row.id)||row.product||{id:row.id,brand:"SYANG",name:"Demo product",price:0,image:"photo-1523275335684-37898b6baf30",category:"General"};return <div className="sw-line" key={row.id}><img src={"https://images.unsplash.com/"+p.image+"?auto=format&fit=crop&w=240&q=80"}/><div><small>{p.brand}</small><b>{p.name}</b><strong>{money(p.price)}</strong><span>Quantity: {row.qty}</span><button onClick={()=>remove(row.id)}>Remove</button></div></div>})}</section><aside className="sw-panel sw-summary"><h2>Order summary</h2><p>Subtotal <b>{money(subtotal)}</b></p><p>Delivery <b>Calculated later</b></p><hr/><p className="sw-total">Total <b>{money(subtotal)}</b></p><a className="sw-primary" href="/checkout">Continue to checkout</a><small>Demo mode: no payment will be collected.</small></aside></div>:<Empty text="Your bag is waiting for something good."/>}</>;
  else if(mode==="wishlist") body=<>{products.length?<div className="sw-grid">{products.map(p=><ProductCard p={p} key={p.id}/>)}</div>:<Empty text="Your wishlist is empty."/>}</>;
  else if(mode==="search") body=<><input className="sw-input sw-search" placeholder="Search brands, products or departments" value={query} onChange={e=>setQuery(e.target.value)}/><div className="sw-grid">{products.map(p=><ProductCard p={p} key={p.id}/>)}</div>{query&&!products.length&&<Empty text="No matching demo products found."/>}</>;
  else if(mode==="checkout") body=<div className="sw-columns"><section className="sw-panel"><h2>Delivery details</h2><label>Full name<input className="sw-input" placeholder="Your name"/></label><label>Mobile number<input className="sw-input" placeholder="10-digit mobile number" inputMode="numeric"/></label><label>PIN code<input className="sw-input" defaultValue="785621" inputMode="numeric"/></label><label>Full address<textarea className="sw-input" rows={3} placeholder="House, street, locality"/></label><p className="sw-note">Checkout is a prototype. Address is not submitted to a server.</p></section><aside className="sw-panel sw-summary"><h2>Payment</h2><p>Order value <b>{money(subtotal)}</b></p><button className="sw-primary" onClick={()=>setNotice("Demo checkout only. Payment gateway is not connected.")}>Place demo order</button>{notice&&<p className="sw-note">{notice}</p>}</aside></div>;
