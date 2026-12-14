@@ -3,31 +3,23 @@
 import { useMemo, useState } from "react";
 
 const categories = [
-  { name: "Technology", detail: "The everyday, refined", image: "photo-1498049794561-7780e7231661" },
-  { name: "Style", detail: "Wear what moves you", image: "photo-1483985988355-763728e1935b" },
-  { name: "Home", detail: "Make room for living", image: "photo-1600210492486-724fe5c67fb0" },
-  { name: "Objects", detail: "Little things, considered", image: "photo-1490312278390-ab64016e0aa9" },
+  { name: "Mobiles & Tech", image: "photo-1498049794561-7780e7231661" },
+  { name: "Fashion", image: "photo-1483985988355-763728e1935b" },
+  { name: "Home & Living", image: "photo-1600210492486-724fe5c67fb0" },
+  { name: "Accessories", image: "photo-1490312278390-ab64016e0aa9" },
+  { name: "Watches", image: "photo-1523275335684-37898b6baf30" },
 ];
 
 const products = [
-  { id: 1, name: "Studio Headphones", brand: "Nothing", price: "₹8,999", category: "Technology", image: "photo-1505740420928-5e560c06d30e", tag: "Just arrived" },
-  { id: 2, name: "Everyday Carry Tote", brand: "Daily Objects", price: "₹2,490", category: "Style", image: "photo-1544816155-12df9643f363", tag: "Curated pick" },
-  { id: 3, name: "Arc Table Light", brand: "HAY", price: "₹12,500", category: "Home", image: "photo-1507473885765-e6ed057f782c", tag: "Design classic" },
-  { id: 4, name: "Analog Timepiece", brand: "Timex", price: "₹6,495", category: "Objects", image: "photo-1523275335684-37898b6baf30", tag: "Just arrived" },
+  { id: 1, name: "Studio Headphones", brand: "Nothing", price: "₹8,999", oldPrice: "₹9,999", category: "Mobiles & Tech", image: "photo-1505740420928-5e560c06d30e", tag: "Bestseller", rating: "4.8" },
+  { id: 2, name: "Everyday Carry Tote", brand: "Daily Objects", price: "₹2,490", oldPrice: "₹2,990", category: "Fashion", image: "photo-1544816155-12df9643f363", tag: "Popular", rating: "4.6" },
+  { id: 3, name: "Arc Table Light", brand: "HAY", price: "₹12,500", oldPrice: "", category: "Home & Living", image: "photo-1507473885765-e6ed057f782c", tag: "Featured", rating: "4.7" },
+  { id: 4, name: "Analog Timepiece", brand: "Timex", price: "₹6,495", oldPrice: "₹7,495", category: "Accessories", image: "photo-1523275335684-37898b6baf30", tag: "Bestseller", rating: "4.8" },
 ];
-
-function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
-  return diagonal ? (
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg>
-  ) : (
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" /></svg>
-  );
-}
 
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>;
 }
-
 function BagIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>;
 }
@@ -35,149 +27,76 @@ function BagIcon() {
 export default function HomePage() {
   const [bagCount, setBagCount] = useState(0);
   const [saved, setSaved] = useState<number[]>([]);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const filteredProducts = useMemo(
-    () => products.filter((product) => `${product.name} ${product.brand} ${product.category}`.toLowerCase().includes(search.toLowerCase())),
-    [search]
-  );
+  const [activeCategory, setActiveCategory] = useState("All");
+  const filteredProducts = useMemo(() => products.filter((p) => {
+    const matchesSearch = `${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+    return matchesSearch && matchesCategory;
+  }), [search, activeCategory]);
 
   return (
     <main id="top">
-      <div className="announcement">
-        <span>THE SYANG EDIT</span>
-        <p>A more considered way to shop.</p>
-        <a href="#discover">Discover the edit <ArrowIcon /></a>
-      </div>
-
-      <header className="site-header">
-        <a className="wordmark" href="#" aria-label="SYANG home">SYANG<span>®</span></a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#discover">Discover</a>
-          <a href="#categories">Categories</a>
-          <a href="#brands">Brands</a>
-          <a href="#new-arrivals">New arrivals</a>
-        </nav>
-        <div className="header-actions">
-          <button className="icon-button search-trigger" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search"><SearchIcon /></button>
-          <a className="country-link" href="#footer">IN / ₹</a>
-          <a className="account-link" href="#footer">Account</a>
-          <button className="bag-button" onClick={() => document.getElementById("new-arrivals")?.scrollIntoView({ behavior: "smooth" })} aria-label={`Shopping bag, ${bagCount} items`}>
-            <BagIcon /><span>Bag ({bagCount})</span>
-          </button>
-        </div>
+      <div className="topbar"><span>Welcome to SYANG</span><span>Genuine brands. Trusted sellers. Better shopping.</span><a href="#footer">Help & Support</a></div>
+      <header className="store-header">
+        <a className="store-logo" href="#top">SYANG<span>®</span></a>
+        <div className="search-box"><SearchIcon /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search for products, brands and more" aria-label="Search products" /><button onClick={() => document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}>Search</button></div>
+        <div className="store-actions"><a href="#footer">Account</a><button className="cart-button" onClick={() => document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}><BagIcon /><span>Cart</span><b>{bagCount}</b></button></div>
       </header>
+      <nav className="category-nav" aria-label="Shop categories">
+        <a className={activeCategory === "All" ? "active" : ""} href="#products" onClick={() => setActiveCategory("All")}>All products</a>
+        {categories.map((c) => <a href="#products" key={c.name} className={activeCategory === c.name ? "active" : ""} onClick={() => setActiveCategory(c.name)}>{c.name}</a>)}
+        <a href="#brands">Top brands</a>
+      </nav>
 
-      {searchOpen && (
-        <div className="search-panel">
-          <div className="search-panel-inner">
-            <SearchIcon />
-            <input autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products, brands and categories" aria-label="Search products" />
-            <button onClick={() => { setSearchOpen(false); setSearch(""); }} aria-label="Close search">✕</button>
-          </div>
-          {search && <p className="search-feedback">{filteredProducts.length} matching products in this preview</p>}
-        </div>
-      )}
-
-      <section className="hero" id="discover">
+      <section className="commerce-hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> THE ART OF CHOOSING WELL</p>
-          <h1>Good things.<br /><em>Chosen</em> better.</h1>
-          <p className="hero-description">A considered collection of things worth bringing into your world. From brands you can trust, selected with intention.</p>
-          <a className="primary-link" href="#new-arrivals">Explore the collection <ArrowIcon /></a>
-          <div className="hero-footnote"><span>01 — 04</span><span>THE FIRST EDITION</span></div>
+          <span className="hero-kicker">THE SYANG COLLECTION</span>
+          <h1>Everyday essentials.<br /><em>Elevated.</em></h1>
+          <p>Discover products you love from brands you trust, all in one place.</p>
+          <a className="shop-cta" href="#products">Shop the collection <span>→</span></a>
+          <div className="hero-assurance"><span>✓ Verified brand partners</span><span>✓ Trusted sellers</span></div>
         </div>
-        <div className="hero-visual">
-          <div className="hero-image" role="img" aria-label="Minimal warm-toned modern living space" />
-          <div className="hero-image-caption"><span>THE QUIET COLLECTION</span><span>ISSUE Nº 001</span></div>
-          <div className="hero-stamp"><span>CURATED</span><strong>S.</strong><span>WITH INTENTION</span></div>
+        <div className="hero-photo" role="img" aria-label="Premium modern home and lifestyle collection"><div className="hero-photo-label"><small>CURATED FOR EVERYDAY</small><strong>Good design.<br/>Good choices.</strong></div></div>
+      </section>
+
+      <section className="benefits">
+        <div><span className="benefit-icon">✓</span><p><strong>Trusted sellers</strong><small>Reviewed before joining</small></p></div>
+        <div><span className="benefit-icon">◇</span><p><strong>Genuine brands</strong><small>Brand-led selection</small></p></div>
+        <div><span className="benefit-icon">↗</span><p><strong>Easy shopping</strong><small>Discover more in one place</small></p></div>
+        <div><span className="benefit-icon">◎</span><p><strong>Customer support</strong><small>Help when you need it</small></p></div>
+      </section>
+
+      <section className="shop-categories content-wrap" id="categories">
+        <div className="section-title"><div><span className="section-kicker">BROWSE BY CATEGORY</span><h2>Shop your way</h2></div><a href="#products">View all <span>→</span></a></div>
+        <div className="category-tiles">
+          {categories.map((c) => <button className="category-tile" key={c.name} onClick={() => {setActiveCategory(c.name); document.getElementById("products")?.scrollIntoView({behavior:"smooth"});}}>
+            <span className="tile-image" style={{backgroundImage:`url(https://images.unsplash.com/${c.image}?auto=format&fit=crop&w=700&q=85)`}} />
+            <strong>{c.name}</strong><span className="tile-arrow">→</span>
+          </button>)}
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Our promise">
-        <div><span className="trust-number">01</span><p>Considered selection</p></div>
-        <div><span className="trust-number">02</span><p>Trusted brand partners</p></div>
-        <div><span className="trust-number">03</span><p>Seller review process</p></div>
-        <div><span className="trust-number">04</span><p>Shopping with confidence</p></div>
-      </section>
-
-      <section className="category-section section-wrap" id="categories">
-        <div className="section-heading">
-          <div><p className="eyebrow">A WORLD OF GOOD THINGS</p><h2>Find your <em>interest.</em></h2></div>
-          <a className="text-link" href="#new-arrivals">Explore all categories <ArrowIcon /></a>
-        </div>
-        <div className="category-grid">
-          {categories.map((category, index) => (
-            <a className="category-card" href="#new-arrivals" key={category.name}>
-              <div className="category-image" style={{ backgroundImage: `url(https://images.unsplash.com/${category.image}?auto=format&fit=crop&w=900&q=85)` }}>
-                <span className="category-index">0{index + 1}</span><span className="category-arrow"><ArrowIcon diagonal /></span>
-              </div>
-              <div className="category-meta"><div><h3>{category.name}</h3><p>{category.detail}</p></div><span>↗</span></div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="product-section" id="new-arrivals">
-        <div className="section-wrap">
-          <div className="section-heading">
-            <div><p className="eyebrow">A FEW GOOD FINDS</p><h2>The latest <em>edit.</em></h2></div>
-            <a className="text-link" href="#footer">View the collection <ArrowIcon /></a>
-          </div>
+      <section className="products-section" id="products">
+        <div className="content-wrap">
+          <div className="section-title"><div><span className="section-kicker">HANDPICKED FOR YOU</span><h2>{activeCategory === "All" ? "Popular right now" : activeCategory}</h2></div><span className="product-count">{filteredProducts.length} products</span></div>
+          <div className="filter-row"><button className={activeCategory === "All" ? "selected" : ""} onClick={() => setActiveCategory("All")}>All</button>{categories.map(c => <button key={c.name} className={activeCategory === c.name ? "selected" : ""} onClick={() => setActiveCategory(c.name)}>{c.name}</button>)}</div>
           <div className="product-grid">
-            {(search ? filteredProducts : products).map((product) => (
-              <article className="product-card" key={product.id}>
-                <div className="product-image-wrap">
-                  <div className="product-image" style={{ backgroundImage: `url(https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=900&q=85)` }} />
-                  <span className="product-tag">{product.tag}</span>
-                  <button className={`save-button ${saved.includes(product.id) ? "is-saved" : ""}`} onClick={() => setSaved((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id])} aria-label={saved.includes(product.id) ? "Remove from wishlist" : "Save to wishlist"}>{saved.includes(product.id) ? "♥" : "♡"}</button>
-                  <button className="quick-add" onClick={() => setBagCount((count) => count + 1)}>Add to bag <span>+</span></button>
-                </div>
-                <div className="product-info"><div><p className="product-brand">{product.brand}</p><h3>{product.name}</h3></div><p className="product-price">{product.price}</p></div>
-              </article>
-            ))}
+            {filteredProducts.map((p) => <article className="product-card" key={p.id}>
+              <div className="product-picture"><div className="product-image" style={{backgroundImage:`url(https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=900&q=85)`}}/><span className="product-badge">{p.tag}</span>
+                <button className={saved.includes(p.id) ? "wishlist saved" : "wishlist"} onClick={() => setSaved(old => old.includes(p.id) ? old.filter(x => x !== p.id) : [...old,p.id])} aria-label="Toggle wishlist">{saved.includes(p.id) ? "♥" : "♡"}</button>
+                <button className="add-cart" onClick={() => setBagCount(n => n+1)}>Add to cart <span>+</span></button>
+              </div>
+              <div className="product-details"><span className="product-brand">{p.brand}</span><h3>{p.name}</h3><div className="rating">★ {p.rating} <span>·</span> <small>Customer rating</small></div><div className="price-line"><strong>{p.price}</strong>{p.oldPrice && <del>{p.oldPrice}</del>}</div><small className="delivery-note">Delivery options at checkout</small></div>
+            </article>)}
           </div>
-          {search && filteredProducts.length === 0 && <p className="empty-search">No products match that search. Try another name or category.</p>}
+          {filteredProducts.length === 0 && <p className="no-results">No matching products found. Try another search.</p>}
         </div>
       </section>
 
-      <section className="manifesto" id="brands">
-        <div className="manifesto-image" role="img" aria-label="Carefully arranged everyday objects" />
-        <div className="manifesto-copy">
-          <p className="eyebrow">LESS, BUT BETTER</p>
-          <h2>Not more choice.<br /><em>Better choices.</em></h2>
-          <p>We believe shopping should feel less like searching and more like discovering. That is why every brand and seller on SYANG is reviewed before joining our marketplace.</p>
-          <a className="primary-link" href="#footer">What makes us different <ArrowIcon /></a>
-          <span className="manifesto-mark">S.</span>
-        </div>
-      </section>
+      <section className="brand-banner" id="brands"><div><span className="section-kicker">SHOP WITH CONFIDENCE</span><h2>Only good brands.<br/><em>Only trusted sellers.</em></h2><p>SYANG brings selected brands and reviewed sellers together, so discovering your next favourite thing feels simple.</p><a className="shop-cta" href="#products">Explore products <span>→</span></a></div><div className="brand-names"><span>nothing</span><span>HAY</span><span>CASIO</span><span>Timex</span><span>daily objects</span></div></section>
 
-      <section className="brand-section section-wrap">
-        <div className="brand-heading"><p className="eyebrow">GOOD COMPANY</p><h2>Brands with <em>character.</em></h2><p>A growing circle of names we believe in. Always chosen with care.</p></div>
-        <div className="brand-list"><span>nothing</span><span>HAY</span><span>CASIO</span><span>daily objects</span><span>Timex</span></div>
-      </section>
-
-      <section className="newsletter">
-        <p className="eyebrow">A NOTE FROM SYANG</p>
-        <h2>Good things, <em>occasionally.</em></h2>
-        <p>New discoveries, thoughtful edits and things worth knowing. No noise.</p>
-        <form onSubmit={(event) => { event.preventDefault(); alert("Thank you. Newsletter signup will be connected when the backend is ready."); }}>
-          <label className="sr-only" htmlFor="newsletter-email">Email address</label>
-          <input id="newsletter-email" type="email" placeholder="Your email address" required />
-          <button type="submit" aria-label="Subscribe"><ArrowIcon /></button>
-        </form>
-        <span className="newsletter-note">A little less inbox. A little more inspiration.</span>
-      </section>
-
-      <footer className="site-footer" id="footer">
-        <div className="footer-main">
-          <div className="footer-brand"><a className="wordmark" href="#">SYANG<span>®</span></a><p>A more considered way to shop.</p></div>
-          <div className="footer-column"><h4>EXPLORE</h4><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#brands">Brands</a><a href="#new-arrivals">New arrivals</a></div>
-          <div className="footer-column"><h4>ABOUT</h4><a href="#brands">Our approach</a><a href="#footer">Sell on SYANG</a><a href="#footer">Contact</a><a href="#footer">Help centre</a></div>
-          <div className="footer-column"><h4>THE DETAILS</h4><a href="#footer">Shipping</a><a href="#footer">Returns</a><a href="#footer">Privacy</a><a href="#footer">Terms</a></div>
-        </div>
-        <div className="footer-bottom"><span>© 2026 SYANG. A project by OrbitEast.</span><span>MADE TO BE DISCOVERED <span className="footer-star">✳</span></span><a href="#top">BACK TO TOP ↑</a></div>
-      </footer>
+      <footer className="store-footer" id="footer"><div className="footer-top"><div><a className="store-logo" href="#top">SYANG<span>®</span></a><p>A better way to discover and shop.</p></div><div><strong>SHOP</strong><a href="#categories">Categories</a><a href="#products">Popular products</a><a href="#brands">Brands</a></div><div><strong>HELP</strong><a href="#footer">Contact us</a><a href="#footer">Shipping & delivery</a><a href="#footer">Returns</a></div><div><strong>ABOUT SYANG</strong><a href="#brands">Our approach</a><a href="#footer">Sell on SYANG</a><a href="#footer">Terms & privacy</a></div></div><div className="footer-bottom"><span>© 2026 SYANG · A project by OrbitEast</span><span>India · INR ₹</span></div></footer>
     </main>
   );
 }
