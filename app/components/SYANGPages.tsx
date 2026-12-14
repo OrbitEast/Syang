@@ -1,7 +1,8 @@
 "use client";
 import React,{useMemo,useState} from "react";
 import "./SYANGPages.css";
-import SYANGStreetwearCategory from "./SYANGStreetwearCategory";\nimport SYANGDemoCatalogue,{isSYANGDemoProduct} from "./SYANGDemoCatalogue";
+import SYANGStreetwearCategory from "./SYANGStreetwearCategory";
+import SYANGDemoCatalogue,{isSYANGDemoProduct} from "./SYANGDemoCatalogue";
 type Kind="categories"|"category"|"brands"|"deals"|"product"|"cart"|"wishlist"|"account"|"seller"|"help";
 type Props={kind:Kind;slug?:string};
 const img=(id:string)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
@@ -76,6 +77,7 @@ else if(kind==="seller"){content=<div className="sy-pages-empty"><h2>Sell on SYA
 else if(kind==="help"){content=<div className="sy-pages-empty"><h2>SYANG customer support.</h2><p>Support centre, order tracking, shipping, returns and refunds will be connected before launch.</p><a className="sy-pages-button" href="/">Back to shopping</a></div>}
 else if(kind==="cart"||kind==="wishlist"){content=<div className="sy-pages-empty"><h2>Your {kind==="cart"?"cart":"wishlist"}.</h2><p>This is a demo destination. Persistent cart, saved items and checkout will be connected with the customer account system.</p><a className="sy-pages-button" href="/categories">Continue shopping</a></div>}
 else{content=<div className="sy-pages-empty"><h2>Your SYANG account.</h2><p>Sign-in, addresses, orders, returns and preferences will be connected as part of the customer application.</p><a className="sy-pages-button" href="/categories">Explore the marketplace</a></div>}
-if(kind==="category" && ["mens-fashion","womens-fashion","sportswear"].includes(slug||"")) return <SYANGStreetwearCategory category={cat.name}/>;\nif(kind==="category" && ["mens-footwear","womens-footwear","footwear","watches","tv-entertainment","audio","mens-fashion-all","womens-fashion-all"].includes(slug||"")) return <SYANGDemoCatalogue slug={slug}/>;\nif(kind==="product" && isSYANGDemoProduct(slug)) return <SYANGDemoCatalogue productSlug={slug}/>;
+if(kind==="category" && ["mens-fashion","womens-fashion","sportswear"].includes(slug||"")) return <SYANGStreetwearCategory category={cat.name}/>;
+if(kind==="category" && ["mens-footwear","womens-footwear","footwear","watches","tv-entertainment","audio","mens-fashion-all","womens-fashion-all"].includes(slug||"")) return <SYANGDemoCatalogue slug={slug}/>;\nif(kind==="product" && isSYANGDemoProduct(slug)) return <SYANGDemoCatalogue productSlug={slug}/>;
 return <div className="sy-pages"><Header/><main className="sy-pages-main">{content}</main><Footer/></div>
 }
