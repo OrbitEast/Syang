@@ -31,7 +31,7 @@ export default function SYANGStreetwearCategory({category="STREETWEAR"}:{categor
  return <div className="oe-street" style={{"--street-bg":active.bg} as React.CSSProperties}>
   <header className="oe-street-top"><a href="/" className="oe-street-wordmark">SYANG<span> / ORBIT EAST</span></a><div className="oe-street-edition">OBJECTS FOR EVERYDAY UNIFORM <i/> INDIA</div><button className="oe-street-bag" onClick={()=>setCartOpen(true)}>BAG <span>{count.toString().padStart(2,"0")}</span></button></header>
   <main className="oe-street-main">
-   <div className="oe-street-meta"><span>COLLECTION / 001</span><span>{category.toUpperCase()} — 2026</span><span>01 — 06</span></div>
+   <div className="oe-street-meta"><span>COLLECTION / 001</span><span>{category.toUpperCase()} — 2026</span><a href={category.toLowerCase().includes("women")?"/category/womens-fashion-all":"/category/mens-fashion-all"}>SHOP ALL CLOTHING ↗</a></div>
    <section className="oe-street-stage" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>{start.current=null}}>
     <div className="oe-street-backdrop"/>
     <div className="oe-street-ghost">FORM<br/>FOLLOWS<br/>FEELING.</div>
