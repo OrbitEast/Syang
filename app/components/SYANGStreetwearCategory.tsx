@@ -16,7 +16,7 @@ const styles=[
 ];
 type BagItem={id:string;name:string;price:number;shade:string;size:string;qty:number;style:string};
 export default function SYANGStreetwearCategory({category="STREETWEAR"}:{category?:string}){
- const [index,setIndex]=useState(0),[styleIndex,setStyleIndex]=useState(0),[size,setSize]=useState("M"),[bag,setBag]=useState<BagItem[]>([]),[cartOpen,setCartOpen]=useState(false),[drag,setDrag]=useState(0);
+ const [index,setIndex]=useState(0),[styleIndex,setStyleIndex]=useState(0),[size,setSize]=useState("M"),[bag,setBag]=useState<BagItem[]>([]),[cartOpen,setCartOpen]=useState(false);
  const start=useRef<{x:number;y:number}|null>(null);
  const active=shades[((index%6)+6)%6],product=styles[styleIndex];
  const move=useCallback((step:number)=>setIndex(v=>(v+step+600)%6),[]);
@@ -25,8 +25,8 @@ export default function SYANGStreetwearCategory({category="STREETWEAR"}:{categor
  const add=()=>{const row:BagItem={id:product.id+"-"+active.name+"-"+size,name:product.name,price:product.price,shade:active.name,size,qty:1,style:product.id};const next=[...bag];const found=next.find(x=>x.id===row.id);if(found)found.qty++;else next.push(row);setBag(next);localStorage.setItem("syang-streetwear-bag",JSON.stringify(next));setCartOpen(true)};
  const update=(id:string,delta:number)=>{const next=bag.map(x=>x.id===id?{...x,qty:Math.max(0,x.qty+delta)}:x).filter(x=>x.qty>0);setBag(next);localStorage.setItem("syang-streetwear-bag",JSON.stringify(next))};
  const total=bag.reduce((n,x)=>n+x.price*x.qty,0),count=bag.reduce((n,x)=>n+x.qty,0);
- const down=(e:React.PointerEvent)=>{start.current={x:e.clientX,y:e.clientY};setDrag(0);(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)};
- const up=(e:React.PointerEvent)=>{if(!start.current)return;const dx=e.clientX-start.current.x;if(Math.abs(dx)>38)move(dx<0?1:-1);start.current=null;setDrag(0)};
+ const down=(e:React.PointerEvent)=>{start.current={x:e.clientX,y:e.clientY};(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)};
+ const up=(e:React.PointerEvent)=>{if(!start.current)return;const dx=e.clientX-start.current.x;if(Math.abs(dx)>38)move(dx<0?1:-1);start.current=null};
  const cards=[-2,-1,0,1,2].map(offset=>{const i=(index+offset+600)%6;return {offset,item:shades[i],i}});
  return <div className="oe-street" style={{"--street-bg":active.bg} as React.CSSProperties}>
   <header className="oe-street-top"><a href="/" className="oe-street-wordmark">SYANG<span> / ORBIT EAST</span></a><div className="oe-street-edition">OBJECTS FOR EVERYDAY UNIFORM <i/> INDIA</div><button className="oe-street-bag" onClick={()=>setCartOpen(true)}>BAG <span>{count.toString().padStart(2,"0")}</span></button></header>
@@ -35,7 +35,7 @@ export default function SYANGStreetwearCategory({category="STREETWEAR"}:{categor
    <section className="oe-street-stage" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>{start.current=null}}>
     <div className="oe-street-backdrop"/>
     <div className="oe-street-ghost">FORM<br/>FOLLOWS<br/>FEELING.</div>
-    {cards.map(({offset,item,i})=><button type="button" key={item.name} className={"oe-street-slide "+(offset===0?"is-active":"")} style={{"--offset":offset,"--depth":Math.abs(offset),"--item-bg":item.bg,"--drag":drag} as React.CSSProperties} onClick={()=>offset!==0&&setIndex(i)} aria-label={"View "+item.name+" hoodie"}>
+    {cards.map(({offset,item,i})=><button type="button" key={item.name} className={"oe-street-slide "+(offset===0?"is-active":"")} style={{"--x":`${offset*22}vw`,"--x-mobile":`${offset*34}vw`,"--scale":1-Math.abs(offset)*.105,"--opacity":1-Math.abs(offset)*.19,"--depth":Math.abs(offset),"--item-bg":item.bg} as React.CSSProperties} onClick={()=>offset!==0&&setIndex(i)} aria-label={"View "+item.name+" hoodie"}>
       <span className="oe-street-slide-index">0{i+1}</span><div className="oe-street-garment"><img draggable={false} src={"https://images.unsplash.com/"+item.photo+"?auto=format&fit=crop&w=900&q=85"} alt={item.name+" oversized hoodie"} /><span className="oe-street-garment-tint" style={{background:item.hex}}/></div><span className="oe-street-slide-name">{item.name}</span>
     </button>)}
     <button className="oe-street-arrow prev" onClick={()=>move(-1)} aria-label="Previous colour">←</button><button className="oe-street-arrow next" onClick={()=>move(1)} aria-label="Next colour">→</button>
