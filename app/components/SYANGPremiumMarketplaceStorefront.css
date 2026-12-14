@@ -566,3 +566,14 @@
  .sy-app-product-img img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
  .sy-app-quick-grid>a,.sy-app-brand-grid button{transition:all .25s ease}
 }
+
+/* Keep merchandise and campaign photography naturally colourful */
+.syang.sy-app .sy-app-hero-photo,
+.syang.sy-app .sy-app-product-img img,
+.syang.sy-app .sy-app-quick-grid img,
+.syang.sy-app .sy-app-promo-rail img{filter:none!important}
+.syang.sy-app .sy-app-hero-photo{filter:none!important}
+.syang.sy-app .sy-app-promo-rail .orange{background:linear-gradient(145deg,#e9b59b,#a74d36)}
+.syang.sy-app .sy-app-promo-rail .pink{background:linear-gradient(145deg,#e6b6c2,#a64d69)}
+.syang.sy-app .sy-app-promo-rail .ink{background:linear-gradient(145deg,#60766f,#283c36)}
+.syang.sy-app .sy-app-bottom-nav>a.active:before{background:#b75d3e}
