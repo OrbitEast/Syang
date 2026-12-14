@@ -7,3 +7,28 @@
 @media(max-height:760px) and (min-width:761px){.oe-street-main{padding-top:12px}.oe-street-stage{height:48vh;min-height:300px}.oe-street-buy{padding-top:12px}.oe-street-footer{height:32px}}
 @media(prefers-reduced-motion:reduce){.oe-street *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .oe-street button:focus-visible,.oe-street a:focus-visible{outline:2px solid #111;outline-offset:4px}
+
+
+
+/* SYANG streetwear — wine-toned editorial fashion treatment */
+.oe-street{--ink:#321722;--paper:#fbf8f3;min-height:100svh;background:#fbf8f3;color:#321722}
+.oe-street-top{background:#4a1525;color:#fbf8f3;border-color:#754b55}
+.oe-street-wordmark{color:#fbf8f3}
+.oe-street-edition,.oe-street-bag{color:#f2e5dd}
+.oe-street-edition i,.oe-street-footer i{background:#c89d7c}
+.oe-street-meta{color:#806e70}
+.oe-street-ghost{color:rgba(74,21,37,.075)}
+.oe-street-stage{background:radial-gradient(ellipse at center,#f3e9e2 0%,#e9ddd4 72%,#fbf8f3 100%)}
+.oe-street-arrow{border-color:#c89d7c;background:#fbf8f3;color:#4a1525}
+.oe-street-product-copy h1{color:#4a1525}
+.oe-street-product-copy p,.oe-street-option-head{color:#806e70}
+.oe-street-style-switch button,.oe-street-sizes button{border-color:#ddc9bd;background:#fffdfa;color:#4a1525}
+.oe-street-style-switch button.active,.oe-street-sizes button.active{background:#4a1525;border-color:#4a1525;color:#fbf8f3}
+.oe-street-add,.oe-street-checkout{background:#4a1525;color:#fbf8f3;border-color:#4a1525}
+.oe-street-add:hover,.oe-street-checkout:hover{background:#35101d}
+.oe-street-footer{background:#556046;color:#fbf8f3}
+.oe-street-cart{background:#fbf8f3;color:#321722}
+.oe-street-cart-head,.oe-street-cart-total{border-color:#e2d2c8}
+.oe-street-cart-info small{color:#806e70}
+.oe-street-cart-info>div button{border-color:#c89d7c;color:#4a1525}
+.oe-street button:focus-visible,.oe-street a:focus-visible{outline-color:#c89d7c}
