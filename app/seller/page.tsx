@@ -1,2 +1,2 @@
-import SYANGPages from "../components/SYANGPages";
-export default function SellerPage(){return <SYANGPages kind="seller"/>;}
+import SYANGWorkspace from "../components/SYANGWorkspace";
+export default function SellerPage(){return <SYANGWorkspace mode="seller"/>;}
