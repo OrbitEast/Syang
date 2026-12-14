@@ -9,6 +9,15 @@ A curated multi-category marketplace concept by OrbitEast.
 - TypeScript
 - CSS
 
+## Deployment
+
+SYANG is configured for standard Next.js deployment on Vercel. Connect the `OrbitEast/Syang` GitHub repository to Vercel and use the default build settings:
+
+- Framework preset: Next.js
+- Build command: `npm run build`
+- Output directory: leave blank / use the Next.js default
+- Production branch: `main`
+
 ## Run locally
 
 ```bash
