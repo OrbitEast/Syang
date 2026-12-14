@@ -1556,3 +1556,92 @@
  .syang.sy-app .sy-app-bottom-nav:after{border-color:rgba(200,157,124,.32)}
  .syang.sy-app .sy-app-product{background:#fffdfa}
 }
+
+
+
+/* SYANG final visual refinement — understated wine, cream and olive */
+.syang.sy-app{
+ --sy-wine:#4a1525;--sy-wine-deep:#35101d;--sy-cream:#fbf8f3;
+ --sy-olive:#556046;--sy-rose:#b88b70;--sy-ink:#302329;
+ --sy-muted:#81777a;--sy-line:#e9e1dc;
+ background:#fbf8f3;color:#302329;
+}
+.syang.sy-app .sy-app-strip{background:#4a1525;color:#f7f1ec;border:0;box-shadow:none}
+.syang.sy-app .sy-app-strip a{color:#e8d9d1}
+.syang.sy-app .sy-app-collection-nav{background:#f3eee8;border:0;padding-top:8px;padding-bottom:8px}
+.syang.sy-app .sy-app-collection-nav>a{background:transparent;color:#4a1525;border:0;border-radius:0;box-shadow:none;padding:8px 13px}
+.syang.sy-app .sy-app-collection-nav>a:after{display:none}
+.syang.sy-app .sy-app-collection-nav>a>b{color:#4a1525;font-weight:600}
+.syang.sy-app .sy-app-collection-nav>a>span{color:#8b6c5d}
+.syang.sy-app .sy-app-header{background:#fbf8f3;border:0;box-shadow:0 1px 0 #e9e1dc}
+.syang.sy-app .sy-app-logo{background:none;color:#4a1525;border:0;border-radius:0;box-shadow:none;text-shadow:none;letter-spacing:.08em}
+.syang.sy-app .sy-app-search{background:#fffdfa;border:1px solid #e5dcd5;border-radius:2px;box-shadow:none}
+.syang.sy-app .sy-app-search button{background:#4a1525;color:#fbf8f3;border:0;box-shadow:none;border-radius:0}
+.syang.sy-app .sy-app-actions>a{color:#4a1525}
+.syang.sy-app .sy-app-actions i{background:#556046;color:#fff}
+.syang.sy-app .sy-app-delivery{background:#f3eee8;border:0;border-radius:0;color:#81777a}
+.syang.sy-app .sy-app-delivery button{background:#556046;color:#fff;border:0;border-radius:2px}
+.syang.sy-app .sy-app-departments{background:#fffdfa;border:0;border-top:1px solid #e9e1dc;border-bottom:1px solid #e9e1dc}
+.syang.sy-app .sy-app-departments a{color:#4a1525}
+.syang.sy-app .sy-app-hero{background:#4a1525;outline:0;box-shadow:none}
+.syang.sy-app .sy-app-hero:after{display:none}
+.syang.sy-app .sy-app-hero-copy>span{color:#d8b69f;letter-spacing:1.5px}
+.syang.sy-app .sy-app-hero-copy h1{color:#fffaf5;font-weight:500;letter-spacing:-.045em}
+.syang.sy-app .sy-app-hero-copy p{color:#e9ddd6}
+.syang.sy-app .sy-app-hero-copy>a{background:#b88b70;color:#2d1b20;border:0;border-radius:2px;box-shadow:none}
+.syang.sy-app .sy-app-slide{background:rgba(20,10,14,.35);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.syang.sy-app .sy-app-dots button.active{background:#b88b70}
+.syang.sy-app .sy-app-quickcats,.syang.sy-app .sy-app-section{background:transparent;border:0;border-radius:0;box-shadow:none}
+.syang.sy-app .sy-app-quick-head b,.syang.sy-app .sy-app-section-head h2{color:#4a1525;font-weight:500;letter-spacing:-.025em}
+.syang.sy-app .sy-app-quick-head a,.syang.sy-app .sy-app-section-head>a{color:#556046}
+.syang.sy-app .sy-app-quick-grid>a{background:#f3eee8;border:0;border-radius:0;color:#4a1525;box-shadow:none}
+.syang.sy-app .sy-app-quick-grid>a small{color:#81777a}
+.syang.sy-app .sy-app-product{background:#fffdfa;border:1px solid #eee7e1;border-radius:0;box-shadow:none}
+.syang.sy-app .sy-app-product:hover{box-shadow:0 7px 20px rgba(48,35,41,.07);transform:translateY(-2px)}
+.syang.sy-app .sy-app-product-copy>small{color:#556046;letter-spacing:.8px}
+.syang.sy-app .sy-app-product-copy>a{color:#302329;font-weight:500}
+.syang.sy-app .sy-app-rating{color:#a77b58}
+.syang.sy-app .sy-app-price b{color:#4a1525}
+.syang.sy-app .sy-app-add{background:#4a1525;color:#fbf8f3;border:0;border-radius:2px;box-shadow:none}
+.syang.sy-app .sy-app-add:hover{background:#35101d}
+.syang.sy-app .sy-app-heart{background:#fbf8f3;color:#4a1525;border:1px solid #eee7e1;box-shadow:none}
+.syang.sy-app .sy-app-heart.saved{color:#9b344e}
+.syang.sy-app .sy-app-chips button{background:transparent;color:#4a1525;border:1px solid #e2d8d1;border-radius:2px}
+.syang.sy-app .sy-app-chips button.active,.syang.sy-app .sy-app-chips button:hover{background:#4a1525;color:#fbf8f3;border-color:#4a1525}
+.syang.sy-app .sy-app-controls select{background:#fffdfa;border:1px solid #e5dcd5;color:#4a1525;border-radius:2px}
+.syang.sy-app .sy-app-brand-block{background:#f0f0e9;border:0;border-radius:0}
+.syang.sy-app .sy-app-brand-grid button{background:#fffdfa;color:#4a1525;border:1px solid #e9e1dc;border-radius:0;box-shadow:none}
+.syang.sy-app .sy-app-brand-grid button:hover{background:#4a1525;color:#fbf8f3;border-color:#4a1525}
+.syang.sy-app .sy-app-fashion{background:#556046;color:#fbf8f3;border:0;border-radius:0;box-shadow:none}
+.syang.sy-app .sy-app-fashion>div:first-child>small{color:#e3c9b7}
+.syang.sy-app .sy-app-fashion>div:first-child h2{color:#fffaf5;font-weight:500}
+.syang.sy-app .sy-app-fashion>div:first-child p{color:#e8e8df}
+.syang.sy-app .sy-app-fashion>div:first-child>a{background:#fbf8f3;color:#4a1525;border:0;border-radius:2px}
+.syang.sy-app .sy-app-fashion-links b{color:#fffaf5}
+.syang.sy-app .sy-app-fashion-links a{color:#e4e6dc}
+.syang.sy-app .sy-app-trust{background:#f0f0e9;border:0;border-radius:0}
+.syang.sy-app .sy-app-trust>div{border-color:#dfe2d7}
+.syang.sy-app .sy-app-trust b{color:#556046}
+.syang.sy-app .sy-app-trust span{color:#77796f}
+.syang.sy-app .sy-app-footer{background:#35101d;color:#fbf8f3;border:0;border-radius:0}
+.syang.sy-app .sy-app-footer-top>div>b{color:#d8b69f}
+.syang.sy-app .sy-app-footer-top>div>a:not(.sy-app-logo){color:#e8d9d1}
+.syang.sy-app .sy-app-footer-top>div:first-child p{color:#e9ddd6}
+.syang.sy-app .sy-app-footer-top>div:first-child small{color:#cbb9b1}
+.syang.sy-app .sy-app-footer-bottom{border-color:#67434d;color:#d0bdb5}
+.syang.sy-app .sy-app-bottom-nav{background:#4a1525;border:0;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -4px 18px rgba(48,35,41,.08)}
+.syang.sy-app .sy-app-bottom-nav:after{display:none}
+.syang.sy-app .sy-app-bottom-nav>a{color:#e8d9d1}
+.syang.sy-app .sy-app-bottom-nav>a.active{color:#e1b99d}
+.syang.sy-app .sy-app-bottom-nav>a.active:before{background:#b88b70}
+.syang.sy-app .sy-app-empty{background:#fffdfa;color:#81777a;border:1px solid #e9e1dc}
+.syang.sy-app .sy-app-collection-nav>a:hover{background:#ebe3dc}
+.syang.sy-app .sy-app-quick-grid>a:hover{border-color:transparent;background:#ece5de}
+@media(max-width:700px){
+ .syang.sy-app .sy-app-header{background:#fbf8f3}
+ .syang.sy-app .sy-app-collection-nav{background:#f3eee8}
+ .syang.sy-app .sy-app-collection-nav>a{background:transparent}
+ .syang.sy-app .sy-app-hero{border-radius:0}
+ .syang.sy-app .sy-app-product{background:#fffdfa}
+ .syang.sy-app .sy-app-bottom-nav{background:#4a1525}
+}
