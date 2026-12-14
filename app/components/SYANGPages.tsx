@@ -78,6 +78,7 @@ else if(kind==="help"){content=<div className="sy-pages-empty"><h2>SYANG custome
 else if(kind==="cart"||kind==="wishlist"){content=<div className="sy-pages-empty"><h2>Your {kind==="cart"?"cart":"wishlist"}.</h2><p>This is a demo destination. Persistent cart, saved items and checkout will be connected with the customer account system.</p><a className="sy-pages-button" href="/categories">Continue shopping</a></div>}
 else{content=<div className="sy-pages-empty"><h2>Your SYANG account.</h2><p>Sign-in, addresses, orders, returns and preferences will be connected as part of the customer application.</p><a className="sy-pages-button" href="/categories">Explore the marketplace</a></div>}
 if(kind==="category" && ["mens-fashion","womens-fashion","sportswear"].includes(slug||"")) return <SYANGStreetwearCategory category={cat.name}/>;
-if(kind==="category" && ["mens-footwear","womens-footwear","footwear","watches","tv-entertainment","audio","mens-fashion-all","womens-fashion-all"].includes(slug||"")) return <SYANGDemoCatalogue slug={slug}/>;\nif(kind==="product" && isSYANGDemoProduct(slug)) return <SYANGDemoCatalogue productSlug={slug}/>;
+if(kind==="category" && ["mens-footwear","womens-footwear","footwear","watches","tv-entertainment","audio","mens-fashion-all","womens-fashion-all"].includes(slug||"")) return <SYANGDemoCatalogue slug={slug}/>;
+if(kind==="product" && isSYANGDemoProduct(slug)) return <SYANGDemoCatalogue productSlug={slug}/>;
 return <div className="sy-pages"><Header/><main className="sy-pages-main">{content}</main><Footer/></div>
 }
