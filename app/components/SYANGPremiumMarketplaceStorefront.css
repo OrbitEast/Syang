@@ -202,3 +202,12 @@
       url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88') center/cover;
   }
 }
+
+
+/* SYANG identity mark and navigation links */
+.syang .sy-logo{display:inline-flex;align-items:center;gap:5px}
+.syang .sy-logo-mark{width:25px;height:29px;display:inline-block;flex:none}
+.syang .sy-actions>a{position:relative;border:0;background:none;padding:0;display:flex;align-items:center;gap:7px;color:#111;font-size:11px}
+.syang .sy-actions>a svg{width:19px;height:19px}
+.syang .sy-actions>a i{font-style:normal;position:absolute;top:-9px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:10px;background:#111;color:#fff;font-size:9px;display:grid;place-items:center}
+@media(max-width:650px){.syang .sy-actions>a{gap:0}.syang .sy-actions>a span{display:none}.syang .sy-actions>a svg{width:20px;height:20px}}
