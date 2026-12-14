@@ -25,3 +25,37 @@
 .sy-catalog-empty{background:#fffdfa;color:#806e70}
 .sy-catalog-disclaimer{border-color:#e6d8cf;color:#806e70}
 .sy-catalog button:focus-visible,.sy-catalog a:focus-visible,.sy-catalog input:focus-visible,.sy-catalog select:focus-visible{outline-color:#c89d7c}
+
+
+
+/* Catalogue refinement — clean product-first retail */
+.sy-catalog{background:#fbf8f3;color:#302329}
+.sy-catalog header{background:#4a1525;color:#fbf8f3;border:0;box-shadow:none}
+.sy-catalog-hero{background:#4a1525;color:#fbf8f3;border-radius:0;box-shadow:none}
+.sy-catalog-hero h1{font-family:inherit;font-weight:500;letter-spacing:-.045em}
+.sy-catalog-hero-mark{opacity:.45}
+.sy-catalog-toolbar input,.sy-catalog-toolbar select{background:#fffdfa;border:1px solid #e5dcd5;border-radius:2px;box-shadow:none}
+.sy-catalog-card{background:#fffdfa;border:1px solid #eee7e1;border-radius:0;box-shadow:none;overflow:hidden}
+.sy-catalog-card:hover{box-shadow:0 7px 20px rgba(48,35,41,.07)}
+.sy-catalog-image{background:#f3efeb}
+.sy-catalog-image>span{background:#fbf8f3;color:#4a1525;border-radius:0;box-shadow:none}
+.sy-catalog-heart{background:rgba(251,248,243,.94);border:0;border-radius:50%;box-shadow:none;color:#4a1525}
+.sy-catalog-card-copy{background:#fffdfa}
+.sy-catalog-card-copy>small{color:#556046;letter-spacing:.8px;font-weight:600}
+.sy-catalog-card-copy>a{font-weight:500;color:#302329}
+.sy-catalog-card-copy p{color:#81777a}
+.sy-catalog-card-copy>button{background:#4a1525;border:0;border-radius:2px;letter-spacing:.7px;font-weight:600}
+.sy-catalog-card-copy>button:hover{background:#35101d}
+.sy-catalog-detail section h1{font-weight:500;letter-spacing:-.045em}
+.sy-catalog-detail section>button{background:#4a1525;border:0;border-radius:2px;letter-spacing:.8px}
+.sy-catalog-detail section>button.secondary{background:transparent;border:1px solid #cdb8aa;color:#4a1525}
+.sy-catalog-trust{background:#eff0e9;border:0;border-radius:0;color:#556046}
+.sy-catalog-notice{background:#f3eee8;border:0;border-radius:0}
+.sy-catalog button,.sy-catalog input,.sy-catalog select{border-radius:2px}
+@media(max-width:600px){
+ .sy-catalog-hero{min-height:170px;padding:22px 18px}
+ .sy-catalog-hero h1{font-size:34px}
+ .sy-catalog-card{box-shadow:none}
+ .sy-catalog-card-copy{padding:10px 9px 12px}
+ .sy-catalog-card-copy>button{height:35px}
+}
