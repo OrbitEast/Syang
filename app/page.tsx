@@ -43,7 +43,7 @@ export default function HomePage() {
   );
 
   return (
-    <main>
+    <main id="top">
       <div className="announcement">
         <span>THE SYANG EDIT</span>
         <p>A more considered way to shop.</p>
