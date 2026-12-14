@@ -1,2 +1,2 @@
-import SYANGPages from "../components/SYANGPages";
-export default function WishlistPage(){return <SYANGPages kind="wishlist"/>;}
+import SYANGWorkspace from "../components/SYANGWorkspace";
+export default function WishlistPage(){return <SYANGWorkspace mode="wishlist"/>;}
