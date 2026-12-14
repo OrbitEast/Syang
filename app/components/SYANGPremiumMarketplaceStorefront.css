@@ -211,3 +211,30 @@
 .syang .sy-actions>a svg{width:19px;height:19px}
 .syang .sy-actions>a i{font-style:normal;position:absolute;top:-9px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:10px;background:#111;color:#fff;font-size:9px;display:grid;place-items:center}
 @media(max-width:650px){.syang .sy-actions>a{gap:0}.syang .sy-actions>a span{display:none}.syang .sy-actions>a svg{width:20px;height:20px}}
+
+
+/* Product imagery stays full-colour; monochrome is reserved for the interface. */
+.syang .sy-hero-image,
+.syang .sy-category-card img,
+.syang .sy-deal-images img,
+.syang .sy-product-photo>img{
+  filter:none !important;
+}
+.syang .sy-category-card:hover img,
+.syang .sy-product-card:hover .sy-product-photo>img{
+  filter:none !important;
+}
+.syang .sy-hero-image{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.48) 38%,rgba(0,0,0,.04) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.16),transparent 45%),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90') center 52%/cover;
+}
+@media(max-width:650px){
+  .syang .sy-hero-image{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18)),
+      linear-gradient(0deg,rgba(0,0,0,.2),transparent 60%),
+      url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88') center/cover;
+  }
+}
