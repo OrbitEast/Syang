@@ -45,3 +45,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand-banner{background:#556046;color:#fbf8f3}.brand-banner h2,.brand-banner p{color:#fbf8f3}
 .brand-names span{background:#fbf8f3;color:var(--wine);border-color:#c89d7c}
 .store-footer{background:#35101d;color:#fbf8f3}.footer-top a:not(.store-logo){color:#eadbd5}.footer-bottom{border-color:#76515a;color:#d9c2b9}
+
+
+
+/* SYANG refinement — restrained, editorial, minimal */
+:root{--ink:#302329;--muted:#81777a;--line:#e9e1dc;--paper:#fbf8f3;--soft:#f4efea;--accent:#b88b70;--blue:#4a1525;--wine:#4a1525;--cream:#fbf8f3;--olive:#556046;--rose-gold:#b88b70}
+html,body{background:#fbf8f3;color:#302329}
+.topbar{background:#4a1525;color:#f7f1ec}
+.store-header{background:#fbf8f3;box-shadow:none}
+.store-logo{color:#4a1525}
+.search-box{background:#fffdfa;border:1px solid #e5dcd5;box-shadow:none}
+.search-box button{background:#4a1525;color:#fff;border:0}
+.category-nav{background:#f5f0eb;border-color:#e9e1dc}
+.category-nav a{color:#4a1525}
+.commerce-hero{background:#4a1525}
+.hero-copy{background:#4a1525}
+.hero-copy a,.hero-cta{background:#b88b70;color:#2d1b20;border:0}
+.benefits{background:#f5f1eb;border-color:#e9e1dc}
+.section-title h2,.content-wrap h2{color:#4a1525}
+.filter-row button,.filter-row select{border:1px solid #e3d8d0;background:transparent;color:#4a1525;border-radius:2px}
+.filter-row button.active,.filter-row button:hover{background:#4a1525;border-color:#4a1525;color:#fff}
+.product-card,.product-tile{background:#fffdfa;border:1px solid #eee7e1;box-shadow:none;border-radius:0}
+.add-cart{background:#4a1525;color:#fff;border:0;border-radius:2px}
+.brand-banner{background:#556046;color:#fbf8f3;border-radius:0}
+.brand-names span{border-radius:0;box-shadow:none;border-color:#e6d8cf}
+.store-footer{background:#35101d;color:#fbf8f3}
+@media(max-width:650px){.commerce-hero{margin-top:10px}.product-grid{gap:10px}.product-card{box-shadow:none}.brand-banner{border-radius:0}}
